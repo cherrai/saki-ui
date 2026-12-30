@@ -233,16 +233,15 @@ export class DatePickerComponent {
       });
       return;
     }
+    const month = (this.selectedDate?.getMonth() ?? -1) + 1;
     this.selectdate.emit({
       date:
-        `${this.selectedDate?.getFullYear()}-${
-          (this.selectedDate?.getMonth() || -1) + 1
-        }-${this.selectedDate?.getDate()}` +
+        `${this.selectedDate?.getFullYear()}-${month}-${this.selectedDate?.getDate()}` +
         (this.timePicker
           ? ` ${this.timeContent.h}:${this.timeContent.m}:${this.timeContent.s}`
           : ""),
       year: this.selectedDate?.getFullYear() || -1,
-      month: (this.selectedDate?.getMonth() || -1) + 1,
+      month,
       day: this.selectedDate?.getDate() || -1,
       hour: this.timeContent.h,
       minute: this.timeContent.m,
